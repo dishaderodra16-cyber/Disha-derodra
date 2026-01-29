@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 💖</title>
+
+<style>
+body {
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  position: relative;
+}
+
+#main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 26px;
+  width: 440px;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+  position: relative;
+  flex-shrink: 0;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.backBtn {
+  background: #ff4d6d !important;
+  color: white !important;
+  border: none !important;
+  padding: 12px 24px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  margin: 20px auto !important;
+  display: block !important;
+  width: 140px !important;
+  box-shadow: 0 4px 15px rgba(255,77,109,0.4);
+  transition: all 0.3s ease;
+}
+
+.backBtn:hover {
+  background: #ff7a8c !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,77,109,0.5);
+}
+
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.gift {
+  width: 80px;
+  height: 80px;
+  background: #ff4d6d;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+.gift::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 20px;
+  background: #ff6f91;
+  top: -15px;
+  border-radius: 8px;
+  transition: transform 0.5s;
+}
+
+.gift.open::before {
+  transform: rotate(-25deg) translateX(-10px);
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0) }
+  50% { transform: translateY(-6px) }
+}
+
+/* NEW CELEBRATION SCREEN */
+.celebration {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+  animation: celebrationPulse 2s infinite;
+  padding: 50px 30px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(255,77,109,0.4);
+  transform: scale(1);
+}
+
+@keyframes celebrationPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.celebration h1 {
+  font-size: 2.5em;
+  background: linear-gradient(45deg, #ff4d6d, #ff8a9e, #ff4d6d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textGlow 2s infinite;
+  margin: 0;
+  font-weight: bold;
+}
+
+@keyframes textGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(255,77,109,0.5)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255,77,109,0.8)); }
+}
+
+.emoji-rain {
+  font-size: 3em;
+  animation: float 3s infinite ease-in-out;
+  margin: 10px 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(5deg); }
+  66% { transform: translateY(-5px) rotate(-5deg); }
+}
+
+.heart-explosion {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+
+.heart-explosion .heart {
+  position: absolute;
+  font-size: 20px;
+  animation: explode 2s infinite;
+}
+
+@keyframes explode {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+.finally-btn {
+  background: linear-gradient(45deg, #ff4d6d, #ff8a9e);
+  font-size: 18px;
+  padding: 15px 30px;
+  margin-top: 20px;
+  width: 160px;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 90%;
+}
+
+.modal img, .modal video {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 500;
+}
+
+.heart {
+  position: absolute;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10%); }
+  100% { transform: translateY(110vh); }
+}
+
+#no {
+  background: #ff4d6d;
+  position: absolute;
+}
+</style>
+</head>
+
+<body>
+<div id="main-container">
+  <div class="card" id="content">
+    <h2>Hey you, bitchh 👀❤️</h2>
+    <p> So i know this is little on the time but I have made something special for you and so sad that i am not actually here with you to celebarte this beautiful day 😭, But i have made something for you , so countinue you Gulam(proudly mara gandaaaa)</p>
+    <button onclick="step1()">Open 💌</button>
+  </div>
+</div>
+
+<script>
+const video1 = "video_3.mp4";
+const video2 = "Video_1.mp4";
+const video4 = "video_2.mp4";
+const video5 = "video_4.mp4";
+const photo3 = "pic1.jpeg";
+const music3 = "Take_my_hand.MPEG";
+const photo6 = "pic2.jpeg";
+const music6 = "jimmy.MPEG";
+
+const content = document.getElementById("content");
+const mainContainer = document.getElementById("main-container");
+let currentStep = 0;
+
+// Create back button
+function createBackButton() {
+  const existingBack = mainContainer.querySelector('.backBtn');
+  if (existingBack) existingBack.remove();
+  
+  const backBtn = document.createElement('button');
+  backBtn.className = 'backBtn';
+  backBtn.textContent = '⬅ Go Back';
+  backBtn.onclick = goToPreviousStep;
+  mainContainer.appendChild(backBtn);
+}
+
+function goToPreviousStep() {
+  if (currentStep === 1) showStep0();
+  else if (currentStep === 2) showStep1();
+  else if (currentStep === 3) showStep2();
+  else if (currentStep === 4) showGifts();
+}
+
+// NEW HEART EXPLOSION EFFECT
+function createHeartExplosion() {
+  const explosion = document.createElement('div');
+  explosion.className = 'heart-explosion';
+  
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = ['💖', '🩷', '💕', '💗'][Math.floor(Math.random() * 4)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.top = Math.random() * 100 + '%';
+    heart.style.animationDelay = Math.random() * 0.5 + 's';
+    explosion.appendChild(heart);
+  }
+  document.body.appendChild(explosion);
+  
+  setTimeout(() => explosion.remove(), 3000);
+}
+
+function startHearts() {
+  const existing = document.getElementById("heartRain");
+  if (existing) existing.remove();
+  
+  const container = document.createElement("div");
+  container.className = "hearts";
+  container.id = "heartRain";
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "🩷" : "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 24) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+    heart.style.animationDelay = Math.random() * 2 + "s";
+    container.appendChild(heart);
+  }
+  document.body.appendChild(container);
+}
+
+function stopHearts() {
+  const old = document.getElementById("heartRain");
+  if (old) old.remove();
+}
+
+/* STEPS */
+function showStep0() {
+  currentStep = 0;
+  content.innerHTML = `<h2>Hey you 👀❤️</h2><p>I made something special…</p><button onclick="step1()">Open 💌</button>`;
+  const existingBack = mainContainer.querySelector('.backBtn');
+  if (existingBack) existingBack.remove();
+}
+
+function step1() {
+  currentStep = 1;
+  content.innerHTML = `<p>Just like you make my day bright and shinyy there is something i would like to ask you i know, i don't need to ask you cause i'm your malkin and you are my gulam..! i have to tell you not ask you..!hehehhehe😁😁😘😘😘😘😘🫶<button onclick="step2()">Next 👉</button>`;
+  createBackButton();
+}
+
+function showStep1() {
+  currentStep = 1;
+  content.innerHTML = `<p>You make my days brighter 🫶<button onclick="step2()">Next 👉</button>`;
+  createBackButton();
+}
+
+function step2() {
+  currentStep = 2;
+  content.innerHTML = `
+    <h2>So…</h2>
+    <p>Babyyyyyyy the world is celebrate a speciafic day to celbrate with your partner i know when i am with you every day is special but because this is specially world wide day so, i need to ask you something.......!Will you be my Valentine babyyyyyyy?👉🏻👈🏻💖💖💖💖 <br>
+        (you can't say no don't worry ..! wanna try?? ) </p>
+    <button onclick="showGifts()">Yes 💕</button>
+    <button id="no" onmouseover="move()">No 😌</button>
+  `;
+  createBackButton();
+}
+
+function showStep2() {
+  currentStep = 2;
+  content.innerHTML = `
+    <h2>So…</h2>
+    <p>Will you be my Valentine? 💖</p>
+    <button onclick="showGifts()">Yes 💕</button>
+    <button id="no" onmouseover="move()">No 😌</button>
+  `;
+  createBackButton();
+}
+
+function showGifts() {
+  currentStep = 3;
+  content.innerHTML = `
+    <h2>YAYYY 😭💘</h2>
+    <p>Open your gifts 🎁</p>
+    <div class="gifts">
+      <div class="gift" onclick="openGift(1,this)"></div>
+      <div class="gift" onclick="openGift(2,this)"></div>
+      <div class="gift" onclick="openGift(3,this)"></div>
+      <div class="gift" onclick="openGift(4,this)"></div>
+      <div class="gift" onclick="openGift(5,this)"></div>
+      <div class="gift" onclick="openGift(6,this)"></div>
+    </div>
+    <button class="finally-btn" onclick="showFinally()">Finally 💖</button>
+  `;
+  createBackButton();
+}
+
+// NEW FINALLY STEP
+function showFinally() {
+  currentStep = 4;
+  content.className = 'card celebration';
+  content.innerHTML = `
+    <h1>🥳 YUSSS 🥳</h1>
+    <div class="emoji-rain">🎉💖✨</div>
+    <p style="font-size: 1.3em; margin: 20px 0; color: #ff4d6d; font-weight: bold;">
+      Finally we are celebrating this Valentine! 💕
+    </p>
+    <div style="font-size: 2em;">💐🎂🍫💝</div>
+  `;
+  createBackButton();
+  createHeartExplosion(); // Romantic heart explosion!
+  startHearts();
+}
+
+function openGift(num, el) {
+  el.classList.add("open");
+  if(num === 1) showVideo(video1);
+  if(num === 2) showVideo(video2);
+  if(num === 3) showPhoto(photo3, music3);
+  if(num === 4) showVideo(video4);
+  if(num === 5) showVideo(video5);
+  if(num === 6) showPhoto(photo6, music6);
+}
+
+function move() {
+  const no = document.getElementById("no");
+  if (no) {
+    no.style.position = 'absolute';
+    no.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    no.style.top = Math.random() * (window.innerHeight - 80) + "px";
+  }
+}
+
+function showVideo(link) {
+  startHearts();
+  document.body.insertAdjacentHTML("beforeend", `
+    <div class="modal" onclick="this.remove(); stopHearts();">
+      <div class="modal-content">
+        <video src="${link}" controls autoplay></video>
+      </div>
+    </div>
+  `);
+}
+
+function showPhoto(img, bgMusic) {
+  startHearts();
+  document.body.insertAdjacentHTML("beforeend", `
+    <div class="modal" onclick="this.remove(); stopHearts();">
+      <div class="modal-content">
+        <img src="${img}">
+        <audio src="${bgMusic}" autoplay loop></audio>
+      </div>
+    </div>
+  `);
+}
+</script>
+</body>
+</html>
